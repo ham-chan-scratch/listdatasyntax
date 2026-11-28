@@ -1,0 +1,37 @@
+name: Publish Extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: "更新の種類（patch: +0.0.1 小修正 / minor: +0.1.0 機能追加 / major: +1.0.0 大幅変更）"
+        required: true
+        default: "patch"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+
+      - name: Bump version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          npm version ${{ github.event.inputs.version_type }} -m "Release %s [skip ci]"
+          git push --follow-tags
+
+      - run: npx @vscode/vsce@latest publish --oidc
