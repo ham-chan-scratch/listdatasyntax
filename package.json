@@ -3,7 +3,7 @@
   "publisher": "ham-chan",
   "displayName": "listdata syntax",
   "description": "",
-  "version": "0.0.2",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -19,16 +19,25 @@
   ],
   "main": "./extension.js",
   "contributes": {
-    "languages": [{
-      "id": "listdata",
-      "aliases": ["listdata", "listdata"],
-      "extensions": [".lsd"],
-      "configuration": "./language-configuration.json"
-    }],
-    "grammars": [{
-      "language": "listdata",
-      "scopeName": "source.lsd",
-      "path": "./syntaxes/listdata.tmLanguage.json"
-    }]
+    "languages": [
+      {
+        "id": "listdata",
+        "aliases": [
+          "listdata",
+          "listdata"
+        ],
+        "extensions": [
+          ".lsd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "listdata",
+        "scopeName": "source.lsd",
+        "path": "./syntaxes/listdata.tmLanguage.json"
+      }
+    ]
   }
 }
