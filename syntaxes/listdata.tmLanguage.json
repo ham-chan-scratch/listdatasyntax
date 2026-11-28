@@ -13,14 +13,14 @@
 			"patterns": [
 				{
 					"name": "comment.line.double-slash",
-					"match": "^//.*$"
+					"match": "^\\s*//.*$"
 				}
 			]
 		},
 		"assignment": {
 			"patterns": [
 				{
-					"match": "^\\s*(#[a-z0-9_\\.]+)(:)\\s*([A-Za-z0-9/\\+\\-\\*\\.]*)$",
+					"match": "^\\s*(#[a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)\\s*$",
 					"captures": {
 						"1": {
 							"name": "variable.other.readwrite"
@@ -40,17 +40,17 @@
 		"function": {
 			"patterns": [
 				{
-					"match": "^\\s*(\\![a-z0-9_]+)((\\(([A-Za-z0-9/\\+\\-\\*\\.]*))(,.*)?\\))?{?$",
+					"match": "^\\s*(\\![a-z0-9_]+)(?:\\(([A-Za-z0-9/\\+\\-*\\.]*)(,.*)?\\))?\\s*\\{?\\s*$",
 					"captures": {
 						"1": {
 							"name": "entity.name.function"
 						},
-						"4": {
+						"2": {
 							"patterns": [
 								{"include": "#value"}
 							]
 						},
-						"5": {
+						"3": {
 							"patterns": [
 								{"include": "#arguments"}
 							]
@@ -62,12 +62,12 @@
 		"object": {
 			"patterns": [
 				{
-					"match": "^\\s*([a-z0-9_]*)(:)\\s*([A-Za-z0-9/\\+\\-\\*\\.]+)((,)\\s*(.+))?$",
+					"match": "^\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)(,.*)?\\s*$",
 					"captures": {
 						"1": {
 							"name": "variable.parameter"
 						},
-						"2":{
+						"2": {
 							"name": "punctuation.separator.key-value"
 						},
 						"3": {
@@ -75,10 +75,7 @@
 								{"include": "#value"}
 							]
 						},
-						"5": {
-							"name": "punctuation.separator.comma"
-						},
-						"6": {
+						"4": {
 							"patterns": [
 								{"include": "#object2"}
 							]
@@ -90,25 +87,20 @@
 		"object2": {
 			"patterns": [
 				{
-					"match": "\\b([a-z0-9_]*)(:)\\s*([A-Za-z0-9/\\+\\-\\*\\.]+)((,)\\s*(.+))?$",
+					"match": "(,)\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)",
 					"captures": {
 						"1": {
-							"name": "variable.parameter"
-						},
-						"2":{
-							"name": "punctuation.separator.key-value"
-						},
-						"3": {
-							"patterns": [
-								{"include": "#value"}
-							]
-						},
-						"5": {
 							"name": "punctuation.separator.comma"
 						},
-						"6": {
+						"2": {
+							"name": "variable.parameter"
+						},
+						"3": {
+							"name": "punctuation.separator.key-value"
+						},
+						"4": {
 							"patterns": [
-								{"include": "#object2"}
+								{"include": "#value"}
 							]
 						}
 					}
@@ -117,8 +109,8 @@
 		},
 		"arguments": {
 			"patterns": [
-			{
-				"match": "\\b(,)\\s*([A-Za-z0-9/\\+\\-\\*\\.]+)",
+				{
+					"match": "(,)\\s*([A-Za-z0-9/\\+\\-*\\.]+)",
 					"captures": {
 						"1": {
 							"name": "punctuation.separator.comma"
@@ -129,57 +121,61 @@
 							]
 						}
 					}
-				},
-				{
-					"include": "$self"
 				}
 			]
 		},
 		"value": {
 			"patterns": [
 				{
-					"match": "\\b(/)?([a-z][0-9]+)+(([\\*/])([\\+-]?[0-9\\.]*))?(([\\+-])([0-9\\.]]*))?",
+					"match": "(?<![A-Za-z0-9/+\\-*.])(/)?([a-z][a-z0-9_]*)(?:([*/])([+-]?[0-9]+(?:\\.[0-9]+)?))?(?:([+-])([0-9]+(?:\\.[0-9]+)?))?(?![A-Za-z0-9/+\\-*.])",
 					"captures": {
 						"1": {
 							"name": "keyword.operator.arithmetic"
 						},
 						"2": {
-							"name": "variable.language"
+							"patterns": [
+								{
+									"name": "variable.other.readwrite",
+									"match": "[a-z][0-9]+"
+								},
+								{
+									"name": "variable.language",
+									"match": ".*"
+								}
+							]
+						},
+						"3": {
+							"name": "keyword.operator.arithmetic"
 						},
 						"4": {
-							"name": "keyword.operator.arithmetic"
+							"name": "constant.numeric"
 						},
 						"5": {
-							"patterns": [
-								{"include": "#value2"}
-							]
-						},
-						"7": {
 							"name": "keyword.operator.arithmetic"
 						},
-						"8": {
-							"patterns": [
-								{"include": "#value2"}
-							]
+						"6": {
+							"name": "constant.numeric"
 						}
 					}
 				},
 				{
-					"patterns": [
-						{"include": "#value2"}
-					]
+					"include": "#value2"
 				}
 			]
 		},
 		"value2": {
 			"patterns": [
 				{
+					"name": "constant.language.infinity",
+					"match": "[+-]?Infinity"
+				},
+				{
 					"name": "string.other",
-					"match": "\\b[A-Z]+\\b"
+					"match": "[A-Z]+"
 				},
 				{
 					"name": "constant.numeric",
-					"match": "[+-]?[0-9]+(\\.[0-9]+)?\\b"
+					"match": "(?<![a-zA-Z_])[+-]?[0-9]+(\\.[0-9]+)?"
 				}
 			]
 		}
