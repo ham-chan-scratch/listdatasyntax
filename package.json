@@ -3,7 +3,7 @@
   "publisher": "ham-chan",
   "displayName": "listdata syntax",
   "description": "",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -14,6 +14,10 @@
     "type": "git",
     "url": "https://github.com/ham-chan-scratch/listdatasyntax.git"
   },
+  "activationEvents": [
+    "onLanguage:plaintext"
+  ],
+  "main": "./extension.js",
   "contributes": {
     "languages": [{
       "id": "listdata",
