@@ -3,7 +3,7 @@
   "publisher": "ham-chan",
   "displayName": "listdata syntax",
   "description": "",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -40,7 +40,7 @@
         "path": "./syntaxes/listdata.tmLanguage.json"
       }
     ],
-    "commands":[
+    "commands": [
       {
         "command": "listdatasyntax.exportCsv",
         "title": "csvとしてエクスポート",
@@ -48,13 +48,13 @@
       }
     ],
     "menus": {
-        "editor/title": [
-          {
-            "when": "editorLangId == listdata",
-            "command": "listdatasyntax.exportCsv",
-            "group": "navigation"
-          }
-        ]
-      }
+      "editor/title": [
+        {
+          "when": "editorLangId == listdata",
+          "command": "listdatasyntax.exportCsv",
+          "group": "navigation"
+        }
+      ]
+    }
   }
 }
