@@ -17,14 +17,15 @@
   "activationEvents": [
     "onLanguage:plaintext"
   ],
-  "main": "./extension.js",
+  "main": "src/extension.js",
   "contributes": {
     "languages": [
       {
         "id": "listdata",
         "aliases": [
+          "Listdata",
           "listdata",
-          "listdata"
+          "lsd"
         ],
         "extensions": [
           ".lsd"
@@ -38,6 +39,22 @@
         "scopeName": "source.lsd",
         "path": "./syntaxes/listdata.tmLanguage.json"
       }
-    ]
+    ],
+    "commands":[
+      {
+        "command": "listdatasyntax.exportCsv",
+        "title": "csvとしてエクスポート",
+        "icon": "$(export)"
+      }
+    ],
+    "menus": {
+        "editor/title": [
+          {
+            "when": "editorLangId == listdata",
+            "command": "listdatasyntax.exportCsv",
+            "group": "navigation"
+          }
+        ]
+      }
   }
 }

@@ -24,7 +24,7 @@ const debounceTimers = new Map();
 /**
  * @param {vscode.ExtensionContext} context
  */
-function activate(context) {
+function activateAutoDetect(context) {
     //テキスト変更の監視
     const changeDisposable = vscode.workspace.onDidChangeTextDocument((event) => {
         const doc = event.document;
@@ -53,8 +53,14 @@ function activate(context) {
             programmaticChangingDocs.delete(key);
             return;
         }
-        if (doc.uri.scheme === 'untitled' && doc.languageId !== 'plaintext') {
+        const isTargetScheme = doc.uri.scheme === 'untitled' || doc.uri.scheme === 'file';
+        if (isTargetScheme && doc.languageId !== 'plaintext') {
             manuallyChangedDocs.add(key);
+        }
+
+        //ファイルを開いた直後にチェック
+        if (shouldEvaluate(doc)) {
+            evaluateAndApplyLanguage(doc);
         }
     });
 
@@ -75,13 +81,21 @@ function activate(context) {
     });
 
     context.subscriptions.push(changeDisposable, openDisposable, closeDisposable);
+
+    //開いているファイルを起動時にチェック
+    vscode.workspace.textDocuments.forEach((doc) => {
+        if (shouldEvaluate(doc)) {
+            evaluateAndApplyLanguage(doc);
+        }
+    });
 }
 
 /**
  * @param {vscode.TextDocument} doc
  */
 function shouldEvaluate(doc) {
-    if (doc.uri.scheme !== 'untitled' || doc.languageId !== 'plaintext') {
+    const isTargetScheme = doc.uri.scheme === 'untitled' || doc.uri.scheme === 'file';
+    if (!isTargetScheme || doc.languageId !== 'plaintext') {
         return false;
     }
     if (manuallyChangedDocs.has(doc.uri.toString())) {
@@ -154,7 +168,7 @@ async function applyLanguage(doc, languageId) {
     }
 }
 
-function deactivate() {
+function deactivateAutoDetect() {
     for (const timer of debounceTimers.values()) {
         clearTimeout(timer);
     }
@@ -162,6 +176,6 @@ function deactivate() {
 }
 
 module.exports = {
-    activate,
-    deactivate
+    activateAutoDetect,
+    deactivateAutoDetect
 };
