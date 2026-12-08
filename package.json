@@ -3,9 +3,9 @@
   "publisher": "ham-chan",
   "displayName": "listdata syntax",
   "description": "",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "engines": {
-    "vscode": "^1.125.0"
+    "vscode": "^1.0.0"
   },
   "categories": [
     "Programming Languages"
