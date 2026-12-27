@@ -20,7 +20,7 @@
 		"assignment": {
 			"patterns": [
 				{
-					"match": "^\\s*(#[a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)\\s*$",
+					"match": "^\\s*(#[a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.() ]*)\\s*$",
 					"captures": {
 						"1": {
 							"name": "variable.other.readwrite"
@@ -30,7 +30,7 @@
 						},
 						"3": {
 							"patterns": [
-								{"include": "#value"}
+								{"include": "#expression"}
 							]
 						}
 					}
@@ -40,14 +40,14 @@
 		"function": {
 			"patterns": [
 				{
-					"match": "^\\s*(\\![a-z0-9_]+)(?:\\(([A-Za-z0-9/\\+\\-*\\.]*)(,.*)?\\))?\\s*\\{?\\s*$",
+					"match": "^\\s*(\\![a-z0-9_]+)(?:\\(([A-Za-z0-9/\\+\\-*\\.() ]*)(,.*)?\\))?\\s*\\{?\\s*$",
 					"captures": {
 						"1": {
 							"name": "entity.name.function"
 						},
 						"2": {
 							"patterns": [
-								{"include": "#value"}
+								{"include": "#expression"}
 							]
 						},
 						"3": {
@@ -62,7 +62,7 @@
 		"object": {
 			"patterns": [
 				{
-					"match": "^\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)(,.*)?\\s*$",
+					"match": "^\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.() ]*)(,.*)?\\s*$",
 					"captures": {
 						"1": {
 							"name": "variable.parameter"
@@ -72,7 +72,7 @@
 						},
 						"3": {
 							"patterns": [
-								{"include": "#value"}
+								{"include": "#expression"}
 							]
 						},
 						"4": {
@@ -87,7 +87,7 @@
 		"object2": {
 			"patterns": [
 				{
-					"match": "(,)\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.]*)",
+					"match": "(,)\\s*([a-z0-9_]+)(:)\\s*([A-Za-z0-9/\\+\\-*\\.() ]*)",
 					"captures": {
 						"1": {
 							"name": "punctuation.separator.comma"
@@ -100,7 +100,7 @@
 						},
 						"4": {
 							"patterns": [
-								{"include": "#value"}
+								{"include": "#expression"}
 							]
 						}
 					}
@@ -110,72 +110,41 @@
 		"arguments": {
 			"patterns": [
 				{
-					"match": "(,)\\s*([A-Za-z0-9/\\+\\-*\\.]+)",
+					"match": "(,)\\s*([A-Za-z0-9/\\+\\-*\\.() ]+)",
 					"captures": {
 						"1": {
 							"name": "punctuation.separator.comma"
 						},
 						"2": {
 							"patterns": [
-								{"include": "#value"}
+								{"include": "#expression"}
 							]
 						}
 					}
 				}
 			]
 		},
-		"value": {
+		"expression": {
 			"patterns": [
 				{
-					"match": "(?<![A-Za-z0-9/+\\-*.])(/)?([a-z][a-z0-9_]*)(?:([*/])([+-]?[0-9]+(?:\\.[0-9]+)?))?(?:([+-])([0-9]+(?:\\.[0-9]+)?))?(?![A-Za-z0-9/+\\-*.])",
-					"captures": {
-						"1": {
-							"name": "keyword.operator.arithmetic"
-						},
-						"2": {
-							"patterns": [
-								{
-									"name": "variable.other.readwrite",
-									"match": "[a-z][0-9]+"
-								},
-								{
-									"name": "variable.language",
-									"match": ".*"
-								}
-							]
-						},
-						"3": {
-							"name": "keyword.operator.arithmetic"
-						},
-						"4": {
-							"name": "constant.numeric"
-						},
-						"5": {
-							"name": "keyword.operator.arithmetic"
-						},
-						"6": {
-							"name": "constant.numeric"
-						}
-					}
+					"name": "variable.language",
+					"match": "(?<![A-Za-z0-9\\_])(i[0-9]*|r)(?![A-Za-z0-9\\_])"
 				},
 				{
-					"include": "#value2"
-				}
-			]
-		},
-		"value2": {
-			"patterns": [
-				{
-					"name": "constant.language.infinity",
-					"match": "[+-]?Infinity"
-				},
-				{
-					"name": "string.other",
-					"match": "[A-Z]+"
+					"name": "variable.other.readwrite",
+					"match": "(?<![A-Za-z0-9\\_])[a-z][A-Za-z0-9\\-_]*(?![A-Za-z0-9\\_])"
 				},
 				{
 					"name": "constant.numeric",
-					"match": "(?<![a-zA-Z_])[+-]?[0-9]+(\\.[0-9]+)?"
+					"match": "(?<![A-Za-z0-9\\_.])[+-]?[0-9][0-9.]*(?![A-Za-z0-9\\_.])"
+				},
+				{
+					"name": "string.other",
+					"match": "(?<![A-Za-z0-9\\-_])[A-Z][A-Za-z0-9\\-_]*(?![A-Za-z0-9\\-_])"
+				},
+				{
+					"name": "keyword.operator.arithmetic",
+					"match": "[+\\-*/]"
 				}
 			]
 		}
